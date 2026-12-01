@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6faf8">
+  <meta name="description" content="配合人教版 PEP 一至六年级上下册，在手机上练看中文写英文、听音拼写和应试题。">
+  <title>英语探索岛 · PEP 小学英语</title>
+  <link rel="icon" href="./assets/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="./assets/icon-180.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./assets/styles.css">
+  <script defer src="./assets/version.js"></script>
+  <script defer src="./assets/icons.js"></script>
+  <script defer src="./assets/primary-practice.js"></script>
+  <script defer src="./assets/curriculum-1a.js"></script>
+  <script defer src="./assets/curriculum-1b.js"></script>
+  <script defer src="./assets/curriculum-2a.js"></script>
+  <script defer src="./assets/curriculum-2b.js"></script>
+  <script defer src="./assets/curriculum-3a.js"></script>
+  <script defer src="./assets/curriculum-3b.js"></script>
+  <script defer src="./assets/curriculum-4a.js"></script>
+  <script defer src="./assets/curriculum-4b.js"></script>
+  <script defer src="./assets/curriculum-5a.js"></script>
+  <script defer src="./assets/exam-bank-5a.js"></script>
+  <script defer src="./assets/curriculum-5b.js"></script>
+  <script defer src="./assets/exam-bank-5b.js"></script>
+  <script defer src="./assets/curriculum.js"></script>
+  <script defer src="./assets/exam-bank.js"></script>
+  <script defer src="./assets/curriculum-lower.js"></script>
+  <script defer src="./assets/exam-bank-lower.js"></script>
+  <script defer src="./assets/practice.js"></script>
+  <script defer src="./assets/answer-sounds.js"></script>
+  <script defer src="./assets/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到学习内容</a>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#map" aria-label="英语探索岛，返回学习地图">
+        <span class="brand-mark"><img src="./assets/icon-192.png" width="43" height="43" alt=""></span>
+        <span class="brand-copy"><strong>英语探索岛</strong><small>ENGLISH ISLAND</small></span>
+      </a>
+      <nav class="navigation" aria-label="学习导航">
+        <a href="#map" data-nav="map"><span data-icon="map"></span><span>学习地图</span></a>
+        <a href="#practice" data-nav="practice"><span data-icon="pencil"></span><span>应试刷题</span></a>
+        <a href="#review" data-nav="review"><span data-icon="clipboard"></span><span>错题复习</span></a>
+        <a href="#progress" data-nav="progress"><span data-icon="chart"></span><span>学习记录</span></a>
+      </nav>
+      <div class="side-progress" id="side-progress"></div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar">
+        <span class="edition"><span data-icon="book"></span><span id="edition-label">人教版 PEP · 六年级英语</span></span>
+        <label class="book-switch" for="semester-picker">
+          <span>练习学期</span>
+          <select id="semester-picker" name="semester"></select>
+        </label>
+        <div class="top-actions">
+          <div class="version-info">
+            <span class="version-tag" id="app-version" hidden></span>
+            <small id="offline-status" role="status"></small>
+          </div>
+          <a class="star-counter" href="#progress" id="star-counter"></a>
+        </div>
+      </header>
+      <main id="main" tabindex="-1"></main>
+      <footer class="footer" id="footer"></footer>
+    </div>
+  </div>
+  <dialog class="reset-dialog" id="reset-dialog" aria-labelledby="reset-title" aria-describedby="reset-description">
+    <h2 id="reset-title">清除所有学习记录？</h2>
+    <p id="reset-description">将清除本浏览器里所有年级与册次的学习进度、成绩、错题、刷题统计和星星。清除后无法恢复。</p>
+    <div class="reset-dialog-actions">
+      <button class="button secondary" id="cancel-reset" type="button" autofocus>取消</button>
+      <button class="button danger" id="confirm-reset" type="button">确认清除</button>
+    </div>
+  </dialog>
+  <noscript><p class="no-script">请在浏览器中启用 JavaScript，然后重新打开页面。</p></noscript>
+</body>
+</html>
