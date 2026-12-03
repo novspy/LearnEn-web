@@ -779,6 +779,9 @@ progress::-moz-progress-bar { background: #378d71; border-radius: 99px; }
 .paper-level { display: inline-block; vertical-align: middle; padding: 3px 10px; border-radius: 99px; background: #e8f2fa; color: #244d70; font-size: .8rem; }
 .paper-level[data-level="easy"] { background: var(--mint); color: var(--green-dark); }
 .paper-level[data-level="hard"] { background: #f8e8dc; color: #774727; }
+.paper-heading-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.paper-heading-actions > .text-button { display: inline-flex; align-items: center; padding-inline-start: 0; }
+.paper-heading-actions > .button { flex-shrink: 0; white-space: nowrap; }
 .paper-panel { max-width: 810px; padding: clamp(16px, 4vw, 30px); }
 .paper-panel h2 { margin: 12px 0; }
 .paper-panel h2 small { color: var(--muted); font-size: .85rem; margin-left: 5px; }

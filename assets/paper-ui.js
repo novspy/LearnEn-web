@@ -113,7 +113,7 @@ window.mountIslandPaper = function (container, { book, paper, read, update, reco
       ${locked ? `<div id="paper-feedback" tabindex="-1">${explanation(item, { correct, answered: true, points: correct ? item.points : 0 }, response, run.confirmed[i] === 'unsure')}</div>` : ''}
       <div class="paper-actions">${button('上一题', 'prev', i === 0 ? 'disabled' : '')}
         ${live && !locked ? actionButton('提交本题', 'check', api.isAnswered(item, response) ? '' : 'disabled') + button('暂时不会', 'unsure') : ''}
-        ${button('下一题', 'next', i === paper.items.length - 1 ? 'disabled' : '')}${actionButton('交卷', 'finish')}</div>
+        ${button('下一题', 'next', i === paper.items.length - 1 ? 'disabled' : '')}</div>
       <details class="paper-detail" ${run.showSheet ? 'open' : ''}><summary>答题卡</summary>
         <div class="paper-sheet">${paper.items.map((candidate, n) => button(String(n + 1), 'jump', `data-value="${n}" aria-label="第 ${n + 1} 题" ${n === i ? 'aria-current="step"' : ''} ${(live ? run.confirmed[n] : api.isAnswered(candidate, run.responses[n])) ? 'data-answered' : ''}`)).join('')}</div></details>
       </section>`;
@@ -121,7 +121,10 @@ window.mountIslandPaper = function (container, { book, paper, read, update, reco
 
   function paint(focus) {
     if (!paper) { container.innerHTML = catalog(); return; }
-    container.innerHTML = `<header class="page-heading">${back}<h1>${title(paper)}</h1><p>${escape(book.label)} · ${paperTotal(paper)}</p></header>
+    const turnIn = run && !run.complete ? button('交卷', 'finish') : '';
+    container.innerHTML = `<header class="page-heading">
+      <div class="paper-heading-actions">${back}${turnIn}</div>
+      <h1>${title(paper)}</h1><p>${escape(book.label)} · ${paperTotal(paper)}</p></header>
       <p class="book-edition-note">${escape(paper.difficultyNote)}</p>${run ? run.complete ? review() : exercise() : ready()}`;
     clock();
     if (focus) {
