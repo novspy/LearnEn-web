@@ -200,7 +200,36 @@ window.islandPapers = (() => {
       ['How did people play the ball game?', ['They used their hands.', 'They only used their feet.', 'They used long sticks.'],
         '第四句 The players used their hands. 直接说明他们用手打球。' + festivalReadingCredit],
     ]];
-  const licensedReading = { g3a: familyReading, g3b: townReading, lower: festivalReading };
+  const primaryCredit = (title, file) => ` 改编自木妈AIdea（vickysy）《新课标英语伴读》中的《${title}》。`
+    + `原文：https://github.com/vickysy/kebiao-english/blob/470117814a09d5bdd37a95ec22acc0ee9de1e9b5/data/topics/${file}.json `
+    + '许可：CC BY 4.0 https://creativecommons.org/licenses/by/4.0/';
+  const afterDinnerCredit = primaryCredit('After Dinner', 'L1-05');
+  const afterDinner = [0, 'share-the-chores',
+    'Grandma cooks dinner for the family. After the meal, Bo wants to watch TV. Amy sees that Grandma is tired. She asks Bo to help. Bo washes the cups and Amy sweeps the floor. Then all three watch TV.', [
+      ['Why does Amy ask Bo to help?', ['Grandma is tired.', 'Bo is hungry.', 'The TV is broken.'],
+        'Amy 看到奶奶累了，就请 Bo 一起帮忙。' + afterDinnerCredit],
+      ['What does Bo do before watching TV?', ['He washes the cups.', 'He sweeps the floor.', 'He cooks dinner.'],
+        'Bo 洗杯子，Amy 扫地。题干的 before 要找看电视之前做的事。' + afterDinnerCredit],
+    ]];
+  const rulesCredit = primaryCredit('Class Three Rules', 'L1-08');
+  const classRules = [0, 'class-rules-board',
+    'Class Three makes a list of rules together. Come to school on time. Walk across the classroom. Raise your hand if you want to speak. Keep your desk tidy. Say sorry if you make a mistake.', [
+      ['What should you do if you want to speak?', ['Raise your hand.', 'Run to the teacher.', 'Clean your desk first.'],
+        'Raise your hand if you want to speak. 规定想发言时要举手。' + rulesCredit],
+      ['Who makes the rules?', ['The students in Class Three together.', 'The teacher alone.', 'The parents.'],
+        '首句的 together 表明班规由三班一起制定。' + rulesCredit],
+    ]];
+  const seasonsCredit = primaryCredit('Which Season Is the Best?', 'L1-18');
+  const favouriteSeason = [1, 'seasons-at-grandmas',
+    'Li likes winter because he can play in the snow. Amy likes summer because she can swim. Grandma brings an apple. She says apple trees flower in spring and give us apples in autumn. Now Amy sees that every season has something good.', [
+      ['Why does Amy like summer?', ['She can swim.', 'She can play in the snow.', 'The apple trees flower then.'],
+        '第二句 because she can swim 给出了 Amy 喜欢夏天的原因。' + seasonsCredit],
+      ['What does Grandma show with the apple?', ['Different seasons give us different things.', 'All apples grow in winter.', 'Only summer is a good season.'],
+        '奶奶用苹果树春天开花、秋天结果的例子说明不同季节各有好处。' + seasonsCredit],
+    ]];
+  const licensedReading = {
+    g3a: familyReading, g3b: townReading, g4a: afterDinner, g4b: classRules, g5b: favouriteSeason, lower: festivalReading,
+  };
   const index = new Map();
   const built = new Map();
   const books = Array.from({ length: 12 }, (_, slot) => {
