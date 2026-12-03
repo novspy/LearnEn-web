@@ -110,6 +110,7 @@
   let route;
   let quiz;
   let timer;
+  let unmountPaper;
   let pendingScopeFocus = null;
 
   document.querySelectorAll('[data-icon]').forEach((node) => {
@@ -144,6 +145,7 @@
       lastUnit: saved?.lastUnit ?? null,
       daily: saved?.daily && typeof saved.daily === 'object' ? saved.daily : {},
       vocabulary: saved?.vocabulary && typeof saved.vocabulary === 'object' ? saved.vocabulary : {},
+      papers: saved?.papers && typeof saved.papers === 'object' ? saved.papers : {},
       answers: saved?.answers && typeof saved.answers === 'object' ? saved.answers : {},
     };
     if (!saved || !book || saved.answers) return progress;
@@ -553,7 +555,11 @@
           }).join('')}
         </div>
       </section>
-      <div class="practice-grid">${Object.entries(modes).map(([id, config]) => {
+      <div class="practice-grid"><a class="practice-card" href="${pageUrl('papers')}">
+        <span class="unit-icon tone-blue">${icon('book')}</span>
+        <div><h2>整卷刷题</h2><p>全学期综合卷，可选逐题讲解或交卷后讲解。</p></div>
+        <span class="practice-count">10 套 · 100 分</span>
+      </a>${Object.entries(modes).map(([id, config]) => {
         const count = id === 'exam' ? `${examSize} 题 · ${examMinutes} 分钟` : `${practicePool(id, selectedUnits).length} 题`;
         return `<a class="practice-card" href="${practiceUrl(id, selectedUnits)}">
           <span class="unit-icon tone-${config.color}">${icon(config.icon)}</span>
@@ -1084,11 +1090,14 @@
       const bookSegment = practice ? (reviewType === 'all' ? section : extra) : id;
       return { page, book: resolveBook(bookSegment, defaultBook), practice, reviewType };
     }
+    if (page === 'papers') return { page, book: resolveBook(id, defaultBook), paperId: section };
     if (page === 'map' || page === 'progress') return { page, book: resolveBook(id, defaultBook) };
     return { page: 'map', book: resolveBook(data.activeBook, defaultBook) };
   }
 
   function renderPage({ reset = false } = {}) {
+    unmountPaper?.();
+    unmountPaper = null;
     const latest = loadState() || data;
     const wasCleared = reset || latest.resetId !== data.resetId;
     if (wasCleared) quiz = null;
@@ -1119,6 +1128,8 @@
         startQuiz(route.mode, route.units);
       }
       html = renderPractice();
+    } else if (route.page === 'papers') {
+      html = '<div class="inside paper-page" id="paper-root"></div>';
     } else {
       html = route.page === 'progress' ? renderProgress() : renderMap();
     }
@@ -1126,7 +1137,30 @@
     const samePracticePicker = previousRoute?.page === 'practice' && !previousRoute.mode
       && route.page === 'practice' && !route.mode && previousRoute.book === route.book;
     main.innerHTML = html;
-    renderQuiz();
+    if (route.page === 'papers') {
+      const root = main.querySelector('#paper-root');
+      const book = window.islandPapers?.getBook(route.book);
+      if (book && window.mountIslandPaper) {
+        const paper = route.paperId && window.islandPapers.getPaper(route.book, route.paperId);
+        const entriesByKey = new Map(entries.map((entry) => [entry.key, entry]));
+        unmountPaper = window.mountIslandPaper(root, {
+          book, paper, escape, speak, stopSpeech, update: updateState,
+          read: () => paper ? state.papers[paper.id] : null,
+          record: (progress, attempts) => {
+            const known = attempts.flatMap(({ item, correct, unsure }) => {
+              const entry = entriesByKey.get(item.key);
+              return entry ? [{ entry, correct, unsure }] : [];
+            });
+            if (known.length) recordAttempts(progress, known, 'papers');
+            refreshProgress();
+          },
+        });
+      } else {
+        root.textContent = '试卷暂未加载，请联网后刷新页面。';
+      }
+    } else {
+      renderQuiz();
+    }
     if (route.mode === 'exam' && quiz.deadline !== null && !quiz.complete) {
       timer = window.setInterval(updateTimer, 1000);
     }

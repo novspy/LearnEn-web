@@ -29,6 +29,9 @@ const files = new Set([
   "assets/exam-bank.js",
   "assets/exam-bank-lower.js",
   "assets/practice.js",
+  "assets/paper-grading.js",
+  "assets/papers.js",
+  "assets/paper-ui.js",
   "assets/answer-sounds.js",
   "assets/hero.webp",
   "assets/icon-180.png",
@@ -48,7 +51,8 @@ async function downloadAsset(url) {
   const type = response.headers.get("Content-Type") || "";
   if (url === entry) {
     const html = await response.clone().text();
-    if (!html.includes('id="semester-picker"') || !html.includes('src="./assets/app.js"')) {
+    if (!html.includes('id="semester-picker"') || !html.includes('src="./assets/app.js"')
+      || !html.includes('src="./assets/papers.js"') || !html.includes('data-nav="papers"')) {
       throw new Error("学习首页尚未加载");
     }
   } else if (/html/i.test(type)) {
