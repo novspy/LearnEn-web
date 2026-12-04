@@ -89,6 +89,7 @@
   ]));
   const unitBooks = new Map(Object.entries(books).flatMap(([book, data]) => data.units.map((unit) => [unit.id, book])));
   const icon = window.islandIcon;
+  const rewardRules = window.islandStars;
   // Older cached pages have the original row of book links.
   const oldSwitcher = document.querySelector('nav.book-switch');
   if (oldSwitcher) {
@@ -111,6 +112,9 @@
   let quiz;
   let timer;
   let unmountPaper;
+  let unmountRewards;
+  let renderedHash;
+  let rewardReturn;
   let pendingScopeFocus = null;
 
   document.querySelectorAll('[data-icon]').forEach((node) => {
@@ -131,7 +135,7 @@
   }
 
   function emptyState() {
-    const base = { ...readProgress(null), activeBook: defaultBook, resetId: null };
+    const base = { ...readProgress(null), activeBook: defaultBook, resetId: null, rewardStars: rewardRules.readState() };
     for (const bookId of Object.keys(books)) {
       if (bookId !== defaultBook) base[bookId] = readProgress(null);
     }
@@ -174,6 +178,7 @@
         ...readProgress(saved, books[defaultBook]),
         activeBook: resolveBook(saved.activeBook, defaultBook),
         resetId: saved.resetId ?? null,
+        rewardStars: rewardRules.readState(saved.rewardStars),
       };
       for (const [bookId, bookData] of Object.entries(books)) {
         if (bookId !== defaultBook) loaded[bookId] = readProgress(saved[bookId], bookData);
@@ -198,7 +203,7 @@
     }
   }
 
-  function updateState(change) {
+  function updateState(change, { requireSave = false } = {}) {
     const latest = loadState() || data;
     if (latest.resetId !== data.resetId) {
       renderPage();
@@ -207,8 +212,19 @@
     useState(latest);
     const preferredChanged = data.activeBook !== route.book;
     data.activeBook = route.book;
-    if (change(state) !== false || preferredChanged) saveState();
+    if ((change(state) !== false || preferredChanged) && !saveState() && requireSave) return false;
     return true;
+  }
+
+  function updateRewards(change) {
+    let before;
+    const updated = updateState(() => {
+      before = rewardRules.readState(data.rewardStars);
+      return change(data.rewardStars);
+    }, { requireSave: true });
+    if (!updated && before) data.rewardStars = before;
+    refreshProgress();
+    return updated;
   }
 
   function pageUrl(page, book = route.book) {
@@ -294,8 +310,9 @@
   function refreshProgress() {
     const total = getTotals();
     const counter = document.querySelector('#star-counter');
-    counter.innerHTML = `${icon('star')}<span><b>${total.stars}</b> 星</span>`;
-    counter.href = pageUrl('progress');
+    counter.innerHTML = `${icon('star')}<span><b>${data.rewardStars.balance}</b> 星</span>`;
+    counter.href = pageUrl('rewards');
+    counter.setAttribute('aria-label', `${data.rewardStars.balance} 颗奖励星星，打开奖励兑换`);
     document.querySelector('#side-progress').innerHTML = `
       <div class="side-progress-head"><span>${icon('flag')} 本册进度</span><strong>${total.completed}/${units.length}</strong></div>
       <progress max="${units.length}" value="${total.completed}" aria-label="本册已完成单元数"></progress>`;
@@ -603,7 +620,7 @@
     const vocabularySize = new Set(entries.filter((entry) => entry.vocab).map((entry) => entry.vocab)).size;
     const knownWords = Object.keys(state.vocabulary).length;
     return `<div class="inside">
-      <header class="page-heading"><h1>${books[route.book].label}学习记录</h1><p>本册保存最高分和星星，记录存放在这台设备的浏览器中。</p></header>
+      <header class="page-heading"><h1>${books[route.book].label}学习记录</h1><p>本册保存最高分和挑战评级，记录存放在这台设备的浏览器中。</p></header>
       <section class="content-box practice-summary">
         <h2>刷题统计</h2>
         <div class="stats-grid">
@@ -618,7 +635,7 @@
       </section>
       <div class="stats-grid">
         <div class="stat-box"><span class="stat-icon">${icon('flag')}</span><div><strong>${total.completed}<small> / ${units.length}</small></strong><span>已完成单元</span></div></div>
-        <div class="stat-box"><span class="stat-icon golden">${icon('star')}</span><div><strong>${total.stars}<small> / ${units.length * 3}</small></strong><span>获得星星</span></div></div>
+        <div class="stat-box"><span class="stat-icon golden">${icon('star')}</span><div><strong>${total.stars}<small> / ${units.length * 3}</small></strong><span>挑战评级</span></div></div>
       </div>
       <section class="content-box">
         <h2>单元成绩</h2>
@@ -669,7 +686,7 @@
     quiz = {
       mode, unit: singleUnit, units: selectedUnits, scopeKey: key, reviewType, mistakeTypes,
       entries: questions, index: 0, correct: 0, selected: [],
-      outcomes: [], answer: null, draft: '', deadline: null,
+      outcomes: [], attemptId: `${Date.now()}-${Math.random()}`, answer: null, draft: '', deadline: null,
       options: makeOptions(questions[0]), transcript: false, meaning: false, complete: false,
     };
   }
@@ -918,6 +935,7 @@
     if (!updateState((latest) => recordAttempts(latest, [outcome], quiz.mode))) return;
     stopSpeech();
     window.playAnswerSound?.(correct);
+    refreshProgress();
     renderQuiz('#feedback');
   }
 
@@ -937,7 +955,12 @@
     renderQuiz('#feedback');
   }
 
-  function recordAttempts(latest, outcomes, mode) {
+  function recordAttempts(latest, outcomes, mode, creditStars = true) {
+    if (creditStars) {
+      const grade = mode === 'exam' ? quiz.starGrade ?? 0 : data.rewardStars.grade;
+      const attempts = outcomes.map(({ entry, correct }) => ({ key: entry.key, correct, eventId: quiz.attemptId }));
+      rewardRules.award(data.rewardStars, route.book, attempts, grade);
+    }
     const today = latest.daily[dayKey()] ??= { answered: 0, correct: 0, points: {} };
     for (const outcome of outcomes) {
       const { entry, correct, unsure } = outcome;
@@ -1091,20 +1114,34 @@
       return { page, book: resolveBook(bookSegment, defaultBook), practice, reviewType };
     }
     if (page === 'papers') return { page, book: resolveBook(id, defaultBook), paperId: section };
-    if (page === 'map' || page === 'progress') return { page, book: resolveBook(id, defaultBook) };
+    if (page === 'map' || page === 'progress' || page === 'rewards') return { page, book: resolveBook(id, defaultBook) };
     return { page: 'map', book: resolveBook(data.activeBook, defaultBook) };
   }
 
   function renderPage({ reset = false } = {}) {
     unmountPaper?.();
     unmountPaper = null;
+    unmountRewards?.();
+    unmountRewards = null;
     const latest = loadState() || data;
     const wasCleared = reset || latest.resetId !== data.resetId;
-    if (wasCleared) quiz = null;
+    if (wasCleared) {
+      quiz = null;
+      rewardReturn = null;
+    }
     data = latest;
     const previousRoute = route;
+    const previousHash = renderedHash;
     route = readRoute();
-    if (previousRoute && previousRoute.book !== route.book) quiz = null;
+    renderedHash = location.hash;
+    const returning = previousRoute?.page === 'rewards' && route.page !== 'rewards';
+    const resumed = returning && rewardReturn?.hash === renderedHash && Boolean(rewardReturn.quiz);
+    if (resumed) quiz = rewardReturn.quiz;
+    else if (previousRoute && previousRoute.book !== route.book) quiz = null;
+    if (returning) rewardReturn = null;
+    if (route.page === 'rewards' && previousRoute?.page !== 'rewards') {
+      rewardReturn = { hash: previousHash || pageUrl('map'), quiz };
+    }
     ({ units, entries } = books[route.book]);
     useState(data);
     window.clearInterval(timer);
@@ -1116,18 +1153,20 @@
         progress.units[route.unit.id] ??= { viewed: true };
         progress.lastUnit = route.unit.id;
       })) return;
-      if (route.section === 'quiz' && (!quiz || previousRoute?.section !== 'quiz' || previousRoute.unit !== route.unit)) {
+      if (route.section === 'quiz' && !resumed && (!quiz || previousRoute?.section !== 'quiz' || previousRoute.unit !== route.unit)) {
         startQuiz('unit', route.unit);
       }
       html = renderUnit(route.unit, route.section);
     } else if (route.page === 'review') {
-      if (route.practice) startQuiz('review', route.reviewType);
+      if (route.practice && !resumed) startQuiz('review', route.reviewType);
       html = renderReview(route.practice, route.reviewType);
     } else if (route.page === 'practice') {
       if (route.mode && (quiz?.mode !== route.mode || quiz.scopeKey !== scopeKey(route.units))) {
         startQuiz(route.mode, route.units);
       }
       html = renderPractice();
+    } else if (route.page === 'rewards') {
+      html = '<div class="inside" id="rewards-root"></div>';
     } else if (route.page === 'papers') {
       html = '<div class="inside paper-page" id="paper-root"></div>';
     } else {
@@ -1137,7 +1176,11 @@
     const samePracticePicker = previousRoute?.page === 'practice' && !previousRoute.mode
       && route.page === 'practice' && !route.mode && previousRoute.book === route.book;
     main.innerHTML = html;
-    if (route.page === 'papers') {
+    if (route.page === 'rewards') {
+      unmountRewards = window.mountIslandStarRewards(main.querySelector('#rewards-root'), {
+        read: () => data.rewardStars, update: updateRewards, escape, backHref: rewardReturn?.hash || pageUrl('map'),
+      });
+    } else if (route.page === 'papers') {
       const root = main.querySelector('#paper-root');
       const book = window.islandPapers?.getBook(route.book);
       if (book && window.mountIslandPaper) {
@@ -1146,12 +1189,15 @@
         unmountPaper = window.mountIslandPaper(root, {
           book, paper, escape, speak, stopSpeech, update: updateState,
           read: () => paper ? state.papers[paper.id] : null,
-          record: (progress, attempts) => {
+          getStarGrade: () => data.rewardStars.grade,
+          record: (progress, attempts, starGrade, eventId) => {
+            const results = attempts.map(({ item, correct }) => ({ key: item.key, correct, eventId }));
+            rewardRules.award(data.rewardStars, route.book, results, starGrade);
             const known = attempts.flatMap(({ item, correct, unsure }) => {
               const entry = entriesByKey.get(item.key);
               return entry ? [{ entry, correct, unsure }] : [];
             });
-            if (known.length) recordAttempts(progress, known, 'papers');
+            if (known.length) recordAttempts(progress, known, 'papers', false);
             refreshProgress();
           },
         });
@@ -1259,6 +1305,7 @@
         markUnsure();
         break;
       case 'begin-exam':
+        quiz.starGrade = (loadState() || data).rewardStars.grade;
         quiz.deadline = Date.now() + examMinutes * 60_000;
         renderQuiz('#question-title');
         timer = window.setInterval(updateTimer, 1000);
@@ -1283,6 +1330,7 @@
 
   function clearRecords() {
     const cleared = emptyState();
+    cleared.rewardStars = (loadState() || data).rewardStars;
     cleared.activeBook = route.book;
     cleared.resetId = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
     useState(cleared);
@@ -1372,7 +1420,7 @@
     const cleared = latest.resetId !== data.resetId || event.newValue === null;
     if (cleared) quiz = null;
     useState(latest);
-    if (cleared) renderPage({ reset: true });
+    if (cleared || route.page === 'rewards') renderPage({ reset: cleared });
     else refreshProgress();
   });
   preventTouchZoom();
@@ -1449,7 +1497,9 @@
         if (grade === 5) scripts.push(load('EXAM_BANK_' + suffix.toUpperCase(), 'exam-bank-' + suffix));
       }
     }
-    await Promise.all(scripts);
+    await Promise.all([
+      ...scripts, load('islandStars', 'star-rewards'), load('mountIslandStarRewards', 'star-rewards-ui'),
+    ]);
   }
 
   ensureBooksLoaded().then(bootApp).catch(() => {

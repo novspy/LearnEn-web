@@ -32,6 +32,9 @@ const files = new Set([
   "assets/paper-grading.js",
   "assets/papers.js",
   "assets/paper-ui.js",
+  "assets/star-rewards.js",
+  "assets/star-rewards-ui.js",
+  "assets/star-rewards.css",
   "assets/answer-sounds.js",
   "assets/hero.webp",
   "assets/icon-180.png",
@@ -52,7 +55,8 @@ async function downloadAsset(url) {
   if (url === entry) {
     const html = await response.clone().text();
     if (!html.includes('id="semester-picker"') || !html.includes('src="./assets/app.js"')
-      || !html.includes('src="./assets/papers.js"') || !html.includes('data-nav="papers"')) {
+      || !html.includes('src="./assets/papers.js"') || !html.includes('data-nav="papers"')
+      || !html.includes('src="./assets/star-rewards.js"')) {
       throw new Error("学习首页尚未加载");
     }
   } else if (/html/i.test(type)) {

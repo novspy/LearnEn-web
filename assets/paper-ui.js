@@ -1,6 +1,6 @@
 'use strict';
 
-window.mountIslandPaper = function (container, { book, paper, read, update, record, escape, speak, stopSpeech }) {
+window.mountIslandPaper = function (container, { book, paper, read, update, record, getStarGrade, escape, speak, stopSpeech }) {
   const api = window.islandPapers;
   const url = `#papers/${book.id}`;
   const modeName = { practice: '逐题讲解', exam: '交卷后讲解' };
@@ -170,7 +170,7 @@ window.mountIslandPaper = function (container, { book, paper, read, update, reco
       if (latest.mode === 'exam') {
         const attempts = paper.items.flatMap((item, i) => api.isAnswered(item, latest.responses[i])
           ? [{ item, correct: api.isCorrect(item, latest.responses[i]) }] : []);
-        record(progress, attempts);
+        record(progress, attempts, latest.starGrade ?? 0, latest.id);
       }
       return { ...latest, complete: true, timedOut };
     })) return;
@@ -186,6 +186,7 @@ window.mountIslandPaper = function (container, { book, paper, read, update, reco
       if (change(() => action === 'restart' ? null : {
         id: `${Date.now()}-${Math.random()}`, mode: value, revision, index: 0, responses: [], confirmed: [], complete: false,
         deadline: value === 'exam' ? Date.now() + paper.durationMinutes * 60_000 : null,
+        starGrade: value === 'exam' ? getStarGrade() : 0,
       })) paint('#paper-question');
       return;
     }
@@ -215,7 +216,7 @@ window.mountIslandPaper = function (container, { book, paper, read, update, reco
         if (unsure) latest.responses[run.index] = null;
         verdict = !unsure && api.isCorrect(item, latest.responses[run.index]);
         latest.confirmed[run.index] = unsure ? 'unsure' : 'yes';
-        record(progress, [{ item, correct: verdict, unsure }]);
+        record(progress, [{ item, correct: verdict, unsure }], undefined, latest.id);
         return latest;
       })) {
         stopSpeech();

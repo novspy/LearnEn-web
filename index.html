@@ -10,6 +10,7 @@
   <link rel="apple-touch-icon" href="./assets/icon-180.png">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="stylesheet" href="./assets/styles.css">
+  <link rel="stylesheet" href="./assets/star-rewards.css">
   <script defer src="./assets/version.js"></script>
   <script defer src="./assets/icons.js"></script>
   <script defer src="./assets/primary-practice.js"></script>
@@ -34,6 +35,8 @@
   <script defer src="./assets/papers.js"></script>
   <script defer src="./assets/paper-ui.js"></script>
   <script defer src="./assets/answer-sounds.js"></script>
+  <script defer src="./assets/star-rewards.js"></script>
+  <script defer src="./assets/star-rewards-ui.js"></script>
   <script defer src="./assets/app.js"></script>
 </head>
 <body>
@@ -65,7 +68,7 @@
             <span class="version-tag" id="app-version" hidden></span>
             <small id="offline-status" role="status"></small>
           </div>
-          <a class="star-counter" href="#progress" id="star-counter"></a>
+          <a class="star-counter" href="#rewards" id="star-counter"></a>
         </div>
       </header>
       <main id="main" tabindex="-1"></main>
@@ -74,7 +77,7 @@
   </div>
   <dialog class="reset-dialog" id="reset-dialog" aria-labelledby="reset-title" aria-describedby="reset-description">
     <h2 id="reset-title">清除所有学习记录？</h2>
-    <p id="reset-description">将清除本浏览器里所有年级与册次的学习进度、成绩、错题、刷题统计和星星。清除后无法恢复。</p>
+    <p id="reset-description">将清除本浏览器里所有年级与册次的学习进度、成绩、错题、刷题统计和单元挑战评级。清除后无法恢复。</p>
     <div class="reset-dialog-actions">
       <button class="button secondary" id="cancel-reset" type="button" autofocus>取消</button>
       <button class="button danger" id="confirm-reset" type="button">确认清除</button>
