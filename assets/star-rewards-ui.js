@@ -27,8 +27,11 @@ window.mountIslandStarRewards = (container, { read, update, escape, backHref }) 
     const id = escape(item.id);
     const label = escape(item.label);
     return `<li class="sr-item">
-      <div class="sr-item-info"><h3>${label}</h3><p><span class="sr-cost"><span aria-hidden="true">★</span> ${item.cost} 颗星</span>
-        <span> · ${escape(availability(item, status, minutes))}</span></p></div>
+      <div class="sr-item-info">
+        <img class="sr-item-icon" src="./assets/rewards/${id}.png" width="128" height="128" alt="">
+        <div><h3>${label}</h3><p><span class="sr-cost"><span aria-hidden="true">★</span> ${item.cost} 颗星</span>
+          <span> · ${escape(availability(item, status, minutes))}</span></p></div>
+      </div>
       ${choosing ? `<div class="sr-confirm" role="group" aria-label="确认兑换${label}">
         <p>花 ${item.cost} 颗星兑换「${label}」？兑换后还剩 ${wallet.balance - item.cost} 颗星。</p>
         <div class="sr-confirm-actions">
@@ -49,7 +52,7 @@ window.mountIslandStarRewards = (container, { read, update, escape, backHref }) 
     const hasEarned = Object.keys(wallet.earned).length > 0;
     const minimumGrade = gradeLabels[Math.max(1, wallet.grade - 1)];
     const groups = [
-      ['day', '游戏时间', '每天每档可兑一次，合计最多 ' + stars.dailyMinuteLimit + ' 分钟。'],
+      ['day', '每日奖励', '每天每档可兑一次，合计最多 ' + stars.dailyMinuteLimit + ' 分钟。'],
       ['week', '每周奖励', '每种奖励每周可兑一次。'],
       ['month', '每月奖励', '每种奖励每月可兑一次。'],
     ];
@@ -62,7 +65,10 @@ window.mountIslandStarRewards = (container, { read, update, escape, backHref }) 
           <progress value="${minutes}" max="${stars.dailyMinuteLimit}" aria-label="今日已兑游戏时间"></progress></div>
       </section>
       <section class="content-box sr-grade">
-        <div><h2>学习年级</h2><p>${wallet.grade ? '当前为' + gradeLabels[wallet.grade] + '，做' + minimumGrade + '及以上的练习可以赚星。' : '先设置当前就读的年级，符合范围的练习可以赚星。'}同一道题最多获得两颗星。获得第一颗星后，学习年级只能调高。</p></div>
+        <div><h2>学习年级</h2>
+          <p>${wallet.grade ? '当前为' + gradeLabels[wallet.grade] + '，答对' + minimumGrade + '及以上的题目可攒星。' : '先设置当前就读的年级，答对符合要求的题目可攒星。'}</p>
+          <p>专项练习、单元挑战、错题复习、模拟练习和整卷刷题都可攒星。同一道题跨练习最多攒两颗星。获得第一颗星后，学习年级只能调高。</p>
+        </div>
         <form data-star-grade-form class="sr-grade-form">
           <label class="sr-sr-only" for="star-grade">当前就读年级</label>
           <select id="star-grade" name="grade" required>

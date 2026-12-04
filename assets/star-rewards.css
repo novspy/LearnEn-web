@@ -25,9 +25,10 @@
 }
 .sr-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .sr-group ul { margin: 12px 0 0; padding: 0; list-style: none; }
-.sr-item { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 14px 0; border-top: 1px solid var(--line); }
+.sr-item { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 14px 0; border-top: 1px solid var(--line); }
 .sr-item:last-child { padding-bottom: 0; }
-.sr-item-info { flex: 1 1 130px; }
+.sr-item-info { display: flex; flex: 1 1 150px; align-items: center; gap: 10px; min-width: 0; }
+.sr-item-icon { display: block; flex: none; width: clamp(44px, 13vw, 56px); height: auto; }
 .sr-item h3 { font-size: 1rem; font-weight: 730; }
 .sr-item-info p { color: var(--muted); font-size: .88rem; }
 .sr-cost { font-weight: 650; white-space: nowrap; }

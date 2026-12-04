@@ -153,7 +153,8 @@ progress::-moz-progress-bar { background: #378d71; border-radius: 99px; }
   color: #355b4c;
   font-size: .88rem;
 }
-.book-edition-note a { color: var(--green-dark); text-decoration: underline; text-underline-offset: 3px; }
+.book-edition-note a, .quiz-reward-hint a { color: var(--green-dark); text-decoration: underline; text-underline-offset: 3px; }
+.quiz-reward-hint { margin: 4px 0 8px; color: var(--muted); font-size: .88rem; }
 .top-actions { gap: 12px; }
 .version-info { display: grid; justify-items: end; gap: 1px; }
 #offline-status { color: var(--muted); font-size: .7rem; }

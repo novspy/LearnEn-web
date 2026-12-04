@@ -793,6 +793,19 @@
     return quiz.selected.length === (question.type === 'order' ? question.answer.length : 1);
   }
 
+  function quizRewardHint(examStarted) {
+    const grade = data.rewardStars.grade;
+    if (!grade) return `<p class="quiz-reward-hint"><a href="${pageUrl('rewards')}">设置学习年级</a>后，答对符合年级要求的题目可攒星。</p>`;
+    if (examStarted && !quiz.starGrade) {
+      return '<p class="quiz-reward-hint">本轮开考时还没有设置学习年级。</p>';
+    }
+    const requiredGrade = Math.max(1, grade - 1, examStarted ? quiz.starGrade - 1 : 0);
+    if (rewardRules.gradeForBook(route.book) < requiredGrade) {
+      return '<p class="quiz-reward-hint">本册低于获星年级，仍可继续练习。</p>';
+    }
+    return '';
+  }
+
   function renderQuiz(focus) {
     const panel = document.querySelector('#quiz-panel');
     if (!panel || !quiz) return;
@@ -816,6 +829,7 @@
         <h2>模拟练习</h2>
         <p>${quiz.entries.length} 题，限时 ${examMinutes} 分钟。逐题确认，整卷交卷后查看成绩与解析。</p>
         <p>试卷包含听音拼写和句子听力，请先检查音量。</p>
+        ${quizRewardHint(false)}
         <div class="result-actions">${speechButton('Can you hear me?', '试播英语语音')}
           <button class="button primary" type="button" data-quiz="begin-exam">开始计时</button></div>
       </section>`;
@@ -868,6 +882,7 @@
         ${exam ? `<span class="quiz-timer">${icon('timer')} <span id="quiz-clock">${remainingTime()}</span></span>` : ''}</div>
       </div>
       <progress max="${quiz.entries.length}" value="${quiz.index + Number(answered)}" aria-label="答题进度"></progress>
+      ${quizRewardHint(exam)}
       ${question.passage ? `<p class="passage" lang="en">${escape(question.passage)}</p>` : ''}
       <h2 id="question-title" tabindex="-1">${escape(question.prompt)}</h2>
       ${entry.skill === 'spell' ? `<p class="question-cue" id="spelling-cue">${escape(entry.cue)}</p>` : ''}
