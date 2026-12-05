@@ -2,9 +2,9 @@
 
 window.islandStars = (() => {
   const rewards = Object.freeze([
-    { id: 'game-10', label: '玩游戏 10 分钟', cost: 80, period: 'day', minutes: 10 },
-    { id: 'game-15', label: '玩游戏 15 分钟', cost: 120, period: 'day', minutes: 15 },
-    { id: 'game-20', label: '玩游戏 20 分钟', cost: 150, period: 'day', minutes: 20 },
+    { id: 'game-10', label: '玩游戏 10 分钟', cost: 70, period: 'day', minutes: 10 },
+    { id: 'game-15', label: '玩游戏 15 分钟', cost: 100, period: 'day', minutes: 15 },
+    { id: 'game-20', label: '玩游戏 20 分钟', cost: 130, period: 'day', minutes: 20 },
     { id: 'mixue', label: '蜜雪冰城一杯', cost: 180, period: 'week' },
     { id: 'fried-chicken', label: '炸鸡一份', cost: 180, period: 'week' },
     { id: 'hairy-crab', label: '大闸蟹一份', cost: 500, period: 'month' },
