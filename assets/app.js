@@ -364,12 +364,12 @@
 
   function refreshBook() {
     const { label, edition, isJunior, sources, sourceLabel } = books[route.book];
-    document.title = `英语探索岛 · ${isJunior ? '人教版' : 'PEP'} ${label}`;
+    document.title = `英语刷题王 · ${isJunior ? '人教版' : 'PEP'} ${label}`;
     if (editionLabel) editionLabel.textContent = edition;
     document.querySelector('.brand').href = pageUrl('map');
     if (bookSwitch) bookSwitch.value = route.book;
     document.querySelector('#footer').innerHTML = `
-      <span>英语探索岛 · 课后学习与练习</span>
+      <span>英语刷题王 · 课后学习与练习</span>
       <span>${sources.slice(0, isJunior ? sources.length : 1).map(({ label: source, url }) =>
         `<a href="${escape(url)}" target="_blank" rel="noopener noreferrer">${escape(isJunior ? source : sourceLabel)}</a>`
       ).join(' · ')}</span>`;
