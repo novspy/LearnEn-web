@@ -15,7 +15,8 @@ window.islandStars = (() => {
   const monthKey = /^\d{4}-(?:0[1-9]|1[0-2])$/;
   const dayKey = /^\d{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\d|3[01])$/;
   const own = (object, key) => Object.prototype.hasOwnProperty.call(object, key);
-  const gradeIsValid = (grade) => Number.isInteger(grade) && grade >= 1 && grade <= 6;
+  const gradeLabels = Object.freeze(['未设置', '一年级', '二年级', '三年级', '四年级', '五年级', '六年级', '七年级', '八年级', '九年级']);
+  const gradeIsValid = (grade) => Number.isInteger(grade) && grade >= 1 && grade < gradeLabels.length;
   const objectValues = (value) => value && typeof value === 'object' && !Array.isArray(value) ? value : {};
 
   function readState(saved) {
@@ -46,7 +47,7 @@ window.islandStars = (() => {
 
   function gradeForBook(bookId) {
     if (bookId === 'upper' || bookId === 'lower') return 6;
-    const match = typeof bookId === 'string' && /^g([1-6])[ab]$/.exec(bookId);
+    const match = typeof bookId === 'string' && /^g([1-9])[ab]$/.exec(bookId);
     return match ? Number(match[1]) : 0;
   }
 
@@ -113,5 +114,5 @@ window.islandStars = (() => {
     return gameRewards.reduce((total, { id, minutes }) => total + rewardStatus(state, id, now).used * minutes, 0);
   }
 
-  return { readState, gradeForBook, setGrade, award, rewards, dailyMinuteLimit, rewardStatus, redeem, redeemedMinutesToday };
+  return { readState, gradeLabels, gradeForBook, setGrade, award, rewards, dailyMinuteLimit, rewardStatus, redeem, redeemedMinutesToday };
 })();

@@ -28,6 +28,12 @@ const files = new Set([
   "assets/curriculum-lower.js",
   "assets/exam-bank.js",
   "assets/exam-bank-lower.js",
+  "assets/curriculum-7a.js",
+  "assets/curriculum-7b.js",
+  "assets/curriculum-8a.js",
+  "assets/curriculum-8b.js",
+  "assets/curriculum-9a.js",
+  "assets/curriculum-9b.js",
   "assets/practice.js",
   "assets/paper-grading.js",
   "assets/papers.js",
@@ -62,7 +68,7 @@ async function downloadAsset(url) {
     const html = await response.clone().text();
     if (!html.includes('id="semester-picker"') || !html.includes('src="./assets/app.js"')
       || !html.includes('src="./assets/papers.js"') || !html.includes('data-nav="papers"')
-      || !html.includes('src="./assets/star-rewards.js"')) {
+      || !html.includes('src="./assets/star-rewards.js"') || !html.includes('src="./assets/curriculum-9b.js"')) {
       throw new Error("学习首页尚未加载");
     }
   } else if (/html/i.test(type)) {

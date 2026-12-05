@@ -59,6 +59,23 @@
       examBank: window.LOWER_EXAM_BANK,
       icons: ['users', 'bookSpark', 'volume', 'rocket', 'clipboard'],
     },
+    ...['七', '八', '九'].flatMap((name, index) => ['a', 'b'].map((term) => {
+      const grade = index + 7;
+      const code = grade + term.toUpperCase();
+      const preview = code === '9B';
+      return {
+        id: 'g' + grade + term,
+        label: name + '年级' + (term === 'a' ? '上册' : '下册'),
+        edition: '人教版 · ' + name + '年级英语',
+        kicker: preview ? '新版九下主题预习' : '人教版初中英语',
+        isJunior: true,
+        note: preview
+          ? '九年级下册按公开单元目录做主题预习。词汇和练习范围以正式教材为准。'
+          : '按人教版初中英语新版单元编排。词汇为核心词和主题拓展，例句与练习为自编。',
+        curriculum: window['CURRICULUM_' + code],
+        examBank: window['EXAM_BANK_' + code],
+      };
+    })),
     ...(Array.isArray(window.LEARN_EN_EXTRA_BOOKS) ? window.LEARN_EN_EXTRA_BOOKS : []),
   ].filter((item) => item?.id && item.curriculum?.units?.length && Array.isArray(item.examBank));
 
@@ -73,6 +90,7 @@
       description: item.description || '按课本学词汇，练拼写、句型和阅读。',
       mapSubtitle: item.mapSubtitle || '选择课本单元，开始今天的练习。',
       isTheme: Boolean(item.isTheme),
+      isJunior: Boolean(item.isJunior),
       unitPrefix: item.unitPrefix || (item.isTheme ? '主题' : 'Unit'),
       unitShortKind: item.unitShortKind || (item.isTheme ? '主题' : '单元'),
       unitKind: item.unitKind || (item.isTheme ? '预习主题' : '课本单元'),
@@ -236,6 +254,7 @@
   }
 
   function unitLabel(unit) {
+    if (unit.label) return escape(unit.label);
     if (unit.id === 'dr' || unit.id.endsWith('-revision')) return '综合复习';
     return `${books[route.book].unitPrefix} ${unitIndex(unit)}`;
   }
@@ -327,7 +346,15 @@
   }
 
   if (bookSwitch) {
-    bookSwitch.replaceChildren(...Object.entries(books).map(([id, book]) => new Option(book.label, id)));
+    const stages = ['小学', '初中'].map((label) => {
+      const group = document.createElement('optgroup');
+      group.label = label;
+      return group;
+    });
+    for (const [id, book] of Object.entries(books)) {
+      stages[Number(book.isJunior)].append(new Option(book.label, id));
+    }
+    bookSwitch.replaceChildren(...stages.filter((group) => group.children.length > 0));
     bookSwitch.addEventListener('change', () => {
       const area = route.page === 'unit' ? 'map' : route.page;
       const page = area === 'practice' && route.mode ? 'practice/' + route.mode : area;
@@ -336,14 +363,16 @@
   }
 
   function refreshBook() {
-    const { label, edition, sources, sourceLabel } = books[route.book];
-    document.title = `英语探索岛 · PEP ${label}`;
+    const { label, edition, isJunior, sources, sourceLabel } = books[route.book];
+    document.title = `英语探索岛 · ${isJunior ? '人教版' : 'PEP'} ${label}`;
     if (editionLabel) editionLabel.textContent = edition;
     document.querySelector('.brand').href = pageUrl('map');
     if (bookSwitch) bookSwitch.value = route.book;
     document.querySelector('#footer').innerHTML = `
       <span>英语探索岛 · 课后学习与练习</span>
-      <a href="${escape(sources[0].url)}" target="_blank" rel="noopener noreferrer">${escape(sourceLabel)}</a>`;
+      <span>${sources.slice(0, isJunior ? sources.length : 1).map(({ label: source, url }) =>
+        `<a href="${escape(url)}" target="_blank" rel="noopener noreferrer">${escape(isJunior ? source : sourceLabel)}</a>`
+      ).join(' · ')}</span>`;
   }
 
   function editionNote() {
@@ -361,7 +390,7 @@
       <section class="hero" aria-labelledby="map-title">
         <div class="hero-art"><img src="./assets/hero.webp" alt="" fetchpriority="high"></div>
         <div class="hero-content">
-          <p class="hero-kicker">${icon('globe')} <span class="hero-kicker-desktop">${escape(currentBook.kicker)}</span><span class="hero-kicker-book">人教版 PEP · ${escape(currentBook.label)}</span></p>
+          <p class="hero-kicker">${icon('globe')} <span class="hero-kicker-desktop">${escape(currentBook.kicker)}</span><span class="hero-kicker-book">${currentBook.isJunior ? '人教版' : '人教版 PEP'} · ${escape(currentBook.label)}</span></p>
           <h1 id="map-title">背牢单词，<br>练熟考试题<span>。</span></h1>
           <p class="hero-description">${escape(currentBook.description)}</p>
           <div class="hero-actions">
@@ -1456,7 +1485,7 @@
       if (event.source !== workers.controller || event.data?.type !== 'offline-cache') return;
       if (!event.data.ready) return showIncomplete();
       if (event.data.version === globalThis.LEARN_EN_VERSION) {
-        showOfflineStatus('离线可用', '本机已缓存当前版本及十二册练习。');
+        showOfflineStatus('离线可用', '本机已缓存当前版本及全部册次练习。');
       } else {
         showOfflineStatus('已缓存 ' + event.data.version, '重新打开学习页即可使用缓存版本。');
       }
@@ -1505,7 +1534,8 @@
     }
     await load('primaryPractice', 'primary-practice');
     const scripts = [];
-    for (let grade = 1; grade <= 5; grade++) {
+    for (let grade = 1; grade <= 9; grade++) {
+      if (grade === 6) continue;
       for (const term of ['a', 'b']) {
         const suffix = grade + term;
         scripts.push(load('CURRICULUM_' + suffix.toUpperCase(), 'curriculum-' + suffix));

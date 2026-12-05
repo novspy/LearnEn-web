@@ -2,7 +2,7 @@
 
 window.mountIslandStarRewards = (container, { read, update, escape, backHref }) => {
   const stars = window.islandStars;
-  const gradeLabels = ['未设置', '一年级', '二年级', '三年级', '四年级', '五年级', '六年级'];
+  const { gradeLabels } = stars;
   const periods = { day: '今日', week: '本周', month: '本月' };
   let selected = '';
   let notice;
@@ -97,7 +97,7 @@ window.mountIslandStarRewards = (container, { read, update, escape, backHref }) 
     if (!event.target.matches('[data-star-grade-form]')) return;
     event.preventDefault();
     const grade = Number(event.target.elements.grade.value);
-    if (!(grade >= 1 && grade <= 6)) return;
+    if (!(grade >= 1 && grade < gradeLabels.length)) return;
     let changed;
     const saved = update((wallet) => (changed = stars.setGrade(wallet, grade)));
     finish('grade', changed, saved, '学习年级已设为' + gradeLabels[grade] + '。', '已获得星星，学习年级只能调高。');

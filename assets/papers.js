@@ -230,31 +230,95 @@ window.islandPapers = (() => {
   const licensedReading = {
     g3a: familyReading, g3b: townReading, g4a: afterDinner, g4b: classRules, g5b: favouriteSeason, lower: festivalReading,
   };
+  const juniorReading = {
+    g7a: [
+      ['g7a-u3', 'library-door', 'On Tuesday, Wei wants to return two books after lunch. A notice says the library is closed until 3 p.m. Teachers are putting new books on the shelves. Students can return books in the blue box by the door at any time. Wei puts his books in the box before his afternoon class and comes back after school to look at the new books.', [
+        ['Why does the library open late on Tuesday?', ['Teachers are putting new books on the shelves.', 'It is holding an afternoon class.', 'Students are cleaning the reading room.', 'Students are painting the blue box.'], '第二、三句说明图书馆因老师给新书上架而晚开门。'],
+        ['What can students do before 3 p.m.?', ['Return books in the blue box.', 'Borrow the new books.', 'Read inside the library.', 'Put new books on the shelves.'], 'at any time 表明学生三点前也可以在门边的蓝箱还书。'],
+      ]],
+      ['g7a-u5', 'club-trial', 'Anna likes music, so she tries the school music club. She cannot play the guitar [1], but she can sing. The club leader [2] her to sing first and offers to teach her a few guitar chords after practice.', [
+        ['完形填空 · 第 1 空', ['yet', 'always', 'again', 'once'], 'not ... yet 表示“还没有”。后文说之后会教她，说明她现在还不会弹。'],
+        ['完形填空 · 第 2 空', ['invites', 'follows', 'reminds', 'stops'], '负责人希望她先唱歌。invite someone to do something 表示邀请某人做某事。'],
+      ], '完形填空'],
+    ],
+    g7b: [
+      ['g7b-u6', 'rainy-walk', 'Mia and her brother plan to walk their dog at four. At three thirty, dark clouds cover the sky, so they check a weather app. It says heavy rain will begin at four and end around six. Their dog needs a short walk before dinner, and dinner is at seven. They decide to go out at six fifteen and take towels in case the grass is still wet.', [
+        ['Why do they change the time of the walk?', ['It will rain heavily at four.', 'The dog will eat dinner at four.', 'Their towels will arrive after six.', 'Their dog is already out for a walk.'], '他们原定四点出门，天气预报说那个时间会下大雨。'],
+        ['What do the towels show about their plan?', ['They expect the rain may leave the grass wet.', 'They will wash the dog in the park.', 'They plan to walk in the heavy rain.', 'They will dry the grass before walking.'], 'in case the grass is still wet 表示以防草地仍是湿的。'],
+      ]],
+      ['g7b-u7', 'museum-trip', 'Last Friday, our class visited a city museum. I wanted to take a photo of an old boat, but a sign said photos were not [1] in that room. Instead, I made a quick drawing. When we got back to school, I [2] the picture to my classmates.', [
+        ['完形填空 · 第 1 空', ['allowed', 'taken', 'shown', 'needed'], '标志说明该展厅禁止拍照。photos were not allowed 表示不允许拍照。'],
+        ['完形填空 · 第 2 空', ['showed', 'lent', 'sold', 'lost'], '参观后她把画展示给同学看。show something to someone 表示给某人看某物。'],
+      ], '完形填空'],
+    ],
+    g8a: [
+      ['g8a-u8', 'team-discussion', 'Three students are recording a short school podcast. Lele wants to finish on Friday, but her teammates both work at the school fair that afternoon. She sends a group message asking when they can meet. By Thursday evening, nobody has replied. The next morning she talks to both teammates in person and checks their schedules. The group finally agrees to record a day earlier the following week and uses Friday to share ideas online.', [
+        ['What made the original recording time difficult?', ['Both teammates had duties at the school fair.', 'Lele could not find a place to record.', 'The students had no ideas for the podcast.', 'The podcast had already been recorded.'], '两个组员周五下午都要在学校义卖活动帮忙，不能按原计划录音。'],
+        ['What helped the group move forward?', ['Finding a time that worked for the team.', 'Keeping Friday afternoon free without asking.', 'Writing the whole podcast alone.', 'Waiting for the school fair to move.'], 'Lele 确认了同伴的时间，三人找到了能一起录音的时间。'],
+      ]],
+      ['g8a-u5', 'vegetable-soup', 'Our team made vegetable soup at a cooking club. We cut the carrots thinly so they would cook more [1]. We tasted the soup near the end and found it was already salty enough, so we [2] the last spoonful of salt.', [
+        ['完形填空 · 第 1 空', ['quickly', 'politely', 'secretly', 'loudly'], '将胡萝卜切薄是为了让它熟得更快。quickly 表示快速地。'],
+        ['完形填空 · 第 2 空', ['left out', 'poured in', 'asked for', 'looked for'], '汤已经够咸，所以省去最后一勺盐。leave out 表示省略或不放进去。'],
+      ], '完形填空'],
+    ],
+    g8b: [
+      ['g8b-u8', 'seed-table', 'The science club wanted to sell seedlings to pay for a school garden. During its first sale, most younger students walked past without stopping. A volunteer asked two of them why. They said the plants looked interesting, but they worried they would forget when to water them. For the next sale, the club attached simple care cards and marked three plants as easy to grow. The number of plants sold doubled even though the price stayed the same.', [
+        ['Why did younger students hesitate to buy a plant?', ['They were unsure how to care for one.', 'They thought the plants cost too much.', 'They did not know why the sale was held.', 'They could not see the plants clearly.'], '他们担心忘记浇水，说明他们对照料植物缺乏把握。'],
+        ['What can we infer from the second sale?', ['Clear instructions made buying a plant less worrying.', 'Visitors preferred higher prices.', 'The club stopped selling easy-to-grow plants.', 'The first volunteers told people to walk past.'], '价格没变，加入养护卡并标出好种的植株后销量增加，说明养护指引降低了顾虑。'],
+      ]],
+      ['g8b-u5', 'storm-alert', 'While the students were rehearsing outdoors, a storm alert appeared on the teacher’s phone. The sky above them still looked clear. [1], the radar map showed heavy rain moving toward the school. They moved the rehearsal inside as a [2], rather than waiting until the rain began.', [
+        ['完形填空 · 第 1 空', ['However', 'Similarly', 'Next', 'For example'], '现场天空晴朗与雷达显示暴雨将至构成转折，用 However。'],
+        ['完形填空 · 第 2 空', ['precaution', 'reward', 'performance', 'promise'], '在暴雨开始前转入室内是一种预防措施，precaution 表示防范措施。'],
+      ], '完形填空'],
+    ],
+    g9a: [
+      ['g9a-u3', 'recall-experiment', 'In a two-week class project, Rosa tested two ways of reviewing vocabulary. For one list, she reread each card twice. For the second list, she covered the English words and tried to recall them before checking. The two lists took about the same time to review. On the day of the project, Rosa almost always recognized the words she had reread, so she expected that list to win. A week later, however, she could write more words from the recall list without help. Her teacher suggested trying the comparison again with the lists switched.', [
+        ['Which result surprised Rosa?', ['She could write more words from the recall list a week later.', 'Rereading took much longer than recalling.', 'She recognized no words during the first review.', 'The teacher preferred shorter vocabulary lists.'], '她原以为重读组更好，但一周后独立写出更多的是主动回忆过的词。'],
+        ['Why might the teacher suggest switching the lists?', ['To check whether the result depends on the particular words.', 'To give Rosa more time to reread every word.', 'To find which list has the most words.', 'To make the recall method take longer.'], '交换两组词重做，可检查结果是否受词表本身的难度影响。'],
+      ]],
+      ['g9a-u5', 'repair-design', 'A student group built a stand to stop phones from sliding off a desk. The first model worked only when the desk was level. [1] of starting over, the team observed where the phone moved and added a small raised edge. The change was simple, but testing the stand on desks at different angles made their conclusion more [2].', [
+        ['完形填空 · 第 1 空', ['Instead', 'Ahead', 'Regardless', 'Outside'], 'instead of 表示“不做原先的事，选择另一种做法”。他们没有推倒重来，而是作局部修改。'],
+        ['完形填空 · 第 2 空', ['reliable', 'ordinary', 'flexible', 'familiar'], '不同倾角下反复测试，为结论提供了更多证据，使结论更可靠。'],
+      ], '完形填空'],
+    ],
+    g9b: [
+      ['g9b-u4', 'lunch-reuse', 'A school replaced disposable lunch boxes with containers that students could return the next day. In the first week, the return shelf was near a side gate that many students never used. Only half the containers came back. The school moved the shelf to the lunch queue and put up a sign showing how many boxes had been returned. Returns increased, but the staff noticed that some students still forgot their containers at home. Rather than adding another sign, the student council decided to test a two-day return window.', [
+        ['What led to more containers being returned?', ['Making the return shelf easier to find and use.', 'Changing the containers to a lighter material.', 'Opening the side gate for longer each day.', 'Allowing students to keep their containers.'], '将回收架移到午餐排队处并提示归还数量，让归还更顺路、更显眼。'],
+        ['What is the student council testing with the new deadline?', ['Whether extra time helps students who forget their containers.', 'Whether students prefer lunchboxes sold at the gate.', 'Whether signs can replace the return shelf.', 'Whether the lunch queue can become shorter.'], '有些学生把餐盒忘在家里，因此他们测试多给一天是否会改善归还率。'],
+      ]],
+      ['g9b-u5', 'school-transition', 'Before starting at a new school, Lu felt nervous about finding her way around. [1] trying to memorize every corridor, she learned the routes between three places she would use each day. During her first week, she added other places to her map as she needed them. The smaller goal made the first few days more [2].', [
+        ['完形填空 · 第 1 空', ['Rather than', 'As a result of', 'In case of', 'In addition to'], '她选择记住日常必经路线，而不是背下每条走廊。Rather than 表示“而不是”。'],
+        ['完形填空 · 第 2 空', ['manageable', 'formal', 'competitive', 'predictable'], '把目标缩小，让刚入学的几天更容易应付。manageable 表示容易处理的。'],
+      ], '完形填空'],
+    ],
+  };
   const index = new Map();
   const built = new Map();
-  const books = Array.from({ length: 12 }, (_, slot) => {
+  const books = Array.from({ length: 18 }, (_, slot) => {
     const grade = 1 + Math.floor(slot / 2);
     const upper = slot % 2 === 0;
     const code = grade + (upper ? 'A' : 'B');
     const id = grade === 6 ? (upper ? 'upper' : 'lower') : 'g' + code.toLowerCase();
-    const prefix = grade < 6 ? '' : upper ? '' : 'LOWER_';
-    const suffix = grade < 6 ? '_' + code : '';
-    const curriculum = window[prefix + 'CURRICULUM' + suffix];
-    const examBank = window[prefix + 'EXAM_BANK' + suffix];
-    const label = '一二三四五六'[grade - 1] + '年级' + (upper ? '上册' : '下册');
-    const note = grade <= 2 ? '人教版 PEP 预备级' : id === 'lower' ? '主题预习，教学顺序与词表以正式教材为准。' : '';
-    if (!curriculum?.units?.length || !Array.isArray(examBank)) throw new Error('试卷教材数据缺失：' + code);
-    const papers = Array.from({ length: 10 }, (_, offset) => {
+    const prefix = grade === 6 && !upper ? 'LOWER_' : '';
+    const suffix = grade === 6 ? '' : '_' + code;
+    const label = '一二三四五六七八九'[grade - 1] + '年级' + (upper ? '上册' : '下册');
+    const junior = grade >= 7;
+    const notes = {
+      lower: '主题预习，教学顺序与词表以正式教材为准。',
+      g9b: '新版九下主题预习卷，按公开单元目录自编。',
+    };
+    const note = notes[id] || (grade <= 2 ? '人教版 PEP 预备级' : '');
+    const papers = Array.from({ length: junior ? 1 : 10 }, (_, offset) => {
       const number = offset + 1;
-      const difficulty = number <= 2 ? 'easy' : number <= 8 ? 'medium' : 'hard';
+      const difficulty = junior ? 'medium' : number <= 2 ? 'easy' : number <= 8 ? 'medium' : 'hard';
       return {
         id: 'paper-' + String(number).padStart(2, '0'), number, difficulty,
         difficultyLabel: levels[difficulty].label, difficultyNote: levels[difficulty].note,
         durationMinutes, totalPoints, questionCount, sections,
       };
     });
-    const book = { id, label, note, papers };
-    index.set(id, { book, curriculum, examBank });
+    const book = { id, label, note, papers, grade };
+    index.set(id, { book, prefix, suffix });
     return book;
   });
 
@@ -387,6 +451,7 @@ window.islandPapers = (() => {
 
   function assemble(book, curriculum, examBank) {
     const pools = candidatePool(curriculum, examBank);
+    const unitPenalty = book.grade >= 7 ? 1.2 : 0.23;
     const usage = new Map();
     const difficultyUsage = new Map();
     return new Map(book.papers.map((meta) => {
@@ -404,22 +469,26 @@ window.islandPapers = (() => {
           if (group === 'reading') {
             const pair = originalReading[book.id];
             const reuseOpenReading = meta.number === 3 || (book.id === 'g3a' && meta.number === 6);
-            const cluster = (reuseOpenReading ? licensedReading[book.id] : null)
-              || (meta.difficulty === 'easy' ? pair[0] : meta.difficulty === 'hard' ? pair[1] : pair[meta.number % 2]);
-            const [unitIndex, name, passage, tasks] = cluster;
-            const unit = curriculum.units[unitIndex];
-            tasks.forEach(([prompt, options, explanation], i) => {
-              const key = 'paper:' + unit.id + ':reading:passage-' + name + ':' + (i + 1);
-              const question = {
-                type: 'choice', passage, prompt, options, answer: options[0], explanation,
-                point: options.length === 2 ? '阅读判断' : '短文理解',
-              };
-              items.push(makeItem(section, points, seed, { key, unit, skill: group, question }));
-            });
-            slots -= tasks.length;
-            materials.add(normalize(passage));
-            groupUnits.set(unit.id, tasks.length);
-            unitCounts.set(unit.id, (unitCounts.get(unit.id) || 0) + tasks.length);
+            const clusters = juniorReading[book.id] || [
+              (reuseOpenReading ? licensedReading[book.id] : null)
+                || (meta.difficulty === 'easy' ? pair[0] : meta.difficulty === 'hard' ? pair[1] : pair[meta.number % 2]),
+            ];
+            for (const [unitRef, name, passage, tasks, point] of clusters) {
+              const unit = typeof unitRef === 'number' ? curriculum.units[unitRef]
+                : curriculum.units.find(({ id }) => id === unitRef);
+              tasks.forEach(([prompt, options, explanation], i) => {
+                const key = 'paper:' + unit.id + ':reading:passage-' + name + ':' + (i + 1);
+                const question = {
+                  type: 'choice', passage, prompt, options, answer: options[0], explanation,
+                  point: point || (options.length === 2 ? '阅读判断' : '短文理解'),
+                };
+                items.push(makeItem(section, points, seed, { key, unit, skill: group, question }));
+              });
+              slots -= tasks.length;
+              materials.add(normalize(passage));
+              groupUnits.set(unit.id, (groupUnits.get(unit.id) || 0) + tasks.length);
+              unitCounts.set(unit.id, (unitCounts.get(unit.id) || 0) + tasks.length);
+            }
           }
           const ranked = pools.get(group).map((candidate) => {
             const { key, complexity: size, question } = candidate;
@@ -428,7 +497,8 @@ window.islandPapers = (() => {
             const entryUse = usage.get(key) || 0;
             const sameDifficultyUse = difficultyUsage.get(meta.difficulty + '|' + key) || 0;
             const teachingQuestion = group === 'reading' || group === 'listening';
-            const examplePenalty = teachingQuestion && key.startsWith('paper:') ? 0.9 : 0;
+            const juniorListeningExample = book.grade >= 7 && group === 'listening' && !key.endsWith('-listening-conversation');
+            const examplePenalty = juniorListeningExample ? 5 : teachingQuestion && key.startsWith('paper:') ? 0.9 : 0;
             const rank = difficulty + entryUse * 1.45 + sameDifficultyUse * (meta.difficulty === 'hard' ? 7 : 1.5) + examplePenalty + hash(seed + '|' + key) / 0x100000000 * 2;
             return { candidate, rank, material: candidate.material ? normalize(candidate.material) : '',
               target: group === 'writing' && question.example ? normalize(question.example) : '' };
@@ -441,7 +511,7 @@ window.islandPapers = (() => {
               const { unit, key, vocab, fingerprint } = candidate;
               if (keys.has(key) || fingerprints.has(fingerprint) || (vocab && vocabulary.has(vocab))
                 || (material && materials.has(material)) || (target && materials.has(target))) continue;
-              const penalty = (groupUnits.get(unit.id) || 0) * 1.9 + (unitCounts.get(unit.id) || 0) * 0.23;
+              const penalty = (groupUnits.get(unit.id) || 0) * 1.9 + (unitCounts.get(unit.id) || 0) * unitPenalty;
               if (rank + penalty < best) {
                 best = rank + penalty;
                 winner = item;
@@ -473,7 +543,10 @@ window.islandPapers = (() => {
     const book = getBook(bookId);
     if (!book || !book.papers.some(({ id }) => id === paperId)) return undefined;
     if (!built.has(book.id)) {
-      const { curriculum, examBank } = index.get(book.id);
+      const { prefix, suffix } = index.get(book.id);
+      const curriculum = window[prefix + 'CURRICULUM' + suffix];
+      const examBank = window[prefix + 'EXAM_BANK' + suffix];
+      if (!curriculum?.units?.length || !Array.isArray(examBank)) throw new Error('试卷教材数据缺失：' + book.id);
       built.set(book.id, assemble(book, curriculum, examBank));
     }
     return built.get(book.id).get(paperId);

@@ -12,7 +12,7 @@ window.primaryPractice = (() => {
       : { ...question, passage: text };
   }
 
-  function makeUnit({ id, title, zh, topic, color, words, patterns, tasks }) {
+  function makeUnit({ id, label, title, zh, topic, color, words, patterns, tasks }) {
     const cards = words.map(([word, meaning, example, translation, cue = meaning, alternatives = []]) =>
       ({ word, meaning, example, translation, cue, alternatives }));
     const models = patterns.map(([sentence, translation, tip]) => ({ sentence, translation, tip }));
@@ -59,7 +59,7 @@ window.primaryPractice = (() => {
         options, card.translation, card.example + ' ' + card.translation,
       ])));
     }
-    return { id, title, zh, topic, color, words: cards, patterns: models, questions, examQuestions };
+    return { id, label, title, zh, topic, color, words: cards, patterns: models, questions, examQuestions };
   }
 
   function register(code, units, sources) {
